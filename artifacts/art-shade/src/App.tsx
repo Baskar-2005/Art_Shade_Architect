@@ -5,6 +5,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import WhatsAppWidget from "@/components/WhatsAppWidget";
+import QuoteWizard from "@/components/QuoteWizard";
 
 const queryClient = new QueryClient();
 
@@ -24,6 +25,7 @@ function App() {
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
           <Router />
         </WouterRouter>
+        <QuoteWizard />
         <WhatsAppWidget />
         <Toaster />
       </TooltipProvider>

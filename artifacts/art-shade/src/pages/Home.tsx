@@ -91,7 +91,7 @@ export default function Home() {
           </nav>
 
           <div className="hidden md:block">
-            <Button variant="outline" data-testid="button-nav-consultation" className={`rounded-none border-primary text-primary hover:bg-primary hover:text-white transition-colors uppercase tracking-widest text-xs px-6 py-5 ${!scrolled ? 'border-white/50 text-white hover:border-white hover:bg-white hover:text-background' : ''}`}>
+            <Button variant="outline" data-testid="button-nav-consultation" onClick={() => window.dispatchEvent(new Event("openQuoteWizard"))} className={`rounded-none border-primary text-primary hover:bg-primary hover:text-white transition-colors uppercase tracking-widest text-xs px-6 py-5 ${!scrolled ? 'border-white/50 text-white hover:border-white hover:bg-white hover:text-background' : ''}`}>
               Book Consultation
             </Button>
           </div>
@@ -118,7 +118,7 @@ export default function Home() {
                 </a>
               ))}
             </nav>
-            <Button className="mt-8 rounded-none bg-primary text-white w-full py-6 uppercase tracking-widest text-sm">
+            <Button onClick={() => window.dispatchEvent(new Event("openQuoteWizard"))} className="mt-8 rounded-none bg-primary text-white w-full py-6 uppercase tracking-widest text-sm">
               Book Consultation
             </Button>
           </motion.div>
@@ -165,7 +165,7 @@ export default function Home() {
             <Button data-testid="button-hero-view-projects" className="rounded-none bg-primary hover:bg-primary/90 text-white px-8 py-6 text-sm uppercase tracking-widest">
               View Projects
             </Button>
-            <Button data-testid="button-hero-book-consultation" variant="outline" className="rounded-none border-white/50 text-white hover:bg-white hover:text-black px-8 py-6 text-sm uppercase tracking-widest bg-transparent">
+            <Button data-testid="button-hero-book-consultation" onClick={() => window.dispatchEvent(new Event("openQuoteWizard"))} variant="outline" className="rounded-none border-white/50 text-white hover:bg-white hover:text-black px-8 py-6 text-sm uppercase tracking-widest bg-transparent">
               Book Consultation
             </Button>
           </motion.div>
