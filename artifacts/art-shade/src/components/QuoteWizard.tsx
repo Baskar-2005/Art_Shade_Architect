@@ -96,9 +96,34 @@ export default function QuoteWizard() {
     return true;
   };
 
-  const handleSubmit = () => {
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleSubmit = async () => {
     if (!canNext()) return;
-    setDone(true);
+    setSubmitting(true);
+    try {
+      await fetch("/api/enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          source: "wizard",
+          name: form.name,
+          phone: form.phone,
+          email: form.email || undefined,
+          location: form.city,
+          state: form.state || undefined,
+          area: form.area || undefined,
+          budget: form.budget || undefined,
+          timeline: form.timeline || undefined,
+          message: form.message || undefined,
+          projectType: form.projectType,
+        }),
+      });
+    } catch {
+    } finally {
+      setSubmitting(false);
+      setDone(true);
+    }
   };
 
   const close = () => { setOpen(false); setTimeout(() => { setStep(1); setDone(false); }, 400); };
@@ -508,11 +533,11 @@ export default function QuoteWizard() {
                     <button
                       data-testid="button-wizard-submit"
                       onClick={handleSubmit}
-                      disabled={!canNext()}
+                      disabled={!canNext() || submitting}
                       className="flex items-center gap-1.5 text-sm font-medium px-5 py-2.5 rounded-xl transition-all disabled:opacity-40"
                       style={{ background: "#B38B59", color: "#fff" }}
                     >
-                      Submit
+                      {submitting ? "Sending…" : "Submit"}
                       <Check size={16} />
                     </button>
                   )}
