@@ -76,28 +76,60 @@ export default function Home() {
       <div className="pointer-events-none fixed inset-0 z-0 hidden lg:block" style={cursorStyle} />
 
       {/* 1. Sticky Transparent Navbar */}
-      <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? 'bg-background/80 backdrop-blur-md py-4 border-b border-border/50' : 'bg-transparent py-6'}`}>
-        <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
-          <Link href="/" className={`text-xl font-medium tracking-wide z-50 ${!scrolled && !mobileMenuOpen ? 'text-white' : 'text-foreground'}`}>
-            Art Shade Architects
+      <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? 'py-3 px-4' : 'py-5'}`}>
+        <div className={`mx-auto transition-all duration-500 flex items-center justify-between ${scrolled ? 'max-w-5xl bg-white/90 backdrop-blur-xl shadow-lg shadow-stone-200/60 rounded-2xl px-6 py-3 border border-stone-100' : 'container px-6 md:px-12'}`}>
+
+          {/* Logo */}
+          <Link href="/" className="flex items-center gap-3 z-50 group">
+            {/* Architectural mark — two overlapping squares rotated */}
+            <svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0">
+              <rect x="2" y="10" width="20" height="22" rx="3" fill={!scrolled && !mobileMenuOpen ? 'rgba(255,255,255,0.25)' : '#E8DFD4'} stroke={!scrolled && !mobileMenuOpen ? 'rgba(255,255,255,0.7)' : '#B38B59'} strokeWidth="1.5"/>
+              <rect x="12" y="2" width="20" height="22" rx="3" fill={!scrolled && !mobileMenuOpen ? 'rgba(255,255,255,0.1)' : 'rgba(179,139,89,0.12)'} stroke={!scrolled && !mobileMenuOpen ? 'rgba(255,255,255,0.5)' : '#B38B59'} strokeWidth="1.5"/>
+              <path d="M17 14 L22 8 L27 14" stroke={!scrolled && !mobileMenuOpen ? 'rgba(255,255,255,0.9)' : '#B38B59'} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+            <div className="flex flex-col leading-none">
+              <span className={`text-base font-semibold tracking-wide transition-colors ${!scrolled && !mobileMenuOpen ? 'text-white' : 'text-foreground'}`} style={{ fontFamily: "'Poppins', sans-serif", letterSpacing: '0.02em' }}>
+                Art Shade
+              </span>
+              <span className={`text-[10px] font-light tracking-[0.25em] uppercase transition-colors ${!scrolled && !mobileMenuOpen ? 'text-white/70' : 'text-primary'}`} style={{ fontFamily: "'Poppins', sans-serif" }}>
+                Architects
+              </span>
+            </div>
           </Link>
-          
-          <nav className="hidden md:flex items-center gap-8">
+
+          {/* Nav links */}
+          <nav className="hidden md:flex items-center gap-1">
             {NAV_LINKS.map((link) => (
-              <a key={link} href={`#${link.toLowerCase()}`} data-testid={`link-nav-${link.toLowerCase()}`} className={`text-sm tracking-widest uppercase transition-colors hover:text-primary ${!scrolled ? 'text-white/80' : 'text-foreground/80'}`}>
+              <a
+                key={link}
+                href={`#${link.toLowerCase()}`}
+                data-testid={`link-nav-${link.toLowerCase()}`}
+                className={`text-[11px] tracking-widest uppercase px-4 py-2 rounded-xl transition-all duration-200 hover:bg-primary/10 hover:text-primary font-medium ${!scrolled ? 'text-white/80 hover:bg-white/15 hover:text-white' : 'text-foreground/70'}`}
+              >
                 {link}
               </a>
             ))}
           </nav>
 
+          {/* CTA */}
           <div className="hidden md:block">
-            <Button variant="outline" data-testid="button-nav-consultation" onClick={() => window.dispatchEvent(new Event("openQuoteWizard"))} className={`rounded-none border-primary text-primary hover:bg-primary hover:text-white transition-colors uppercase tracking-widest text-xs px-6 py-5 ${!scrolled ? 'border-white/50 text-white hover:border-white hover:bg-white hover:text-background' : ''}`}>
+            <Button
+              variant="outline"
+              data-testid="button-nav-consultation"
+              onClick={() => window.dispatchEvent(new Event("openQuoteWizard"))}
+              className={`rounded-full border text-xs px-6 py-2.5 font-medium tracking-widest uppercase transition-all duration-300 ${
+                !scrolled
+                  ? 'border-white/50 text-white hover:bg-white hover:text-foreground bg-transparent'
+                  : 'border-primary text-primary hover:bg-primary hover:text-white'
+              }`}
+            >
               Book Consultation
             </Button>
           </div>
 
-          <button className="md:hidden z-50" data-testid="button-mobile-menu-toggle" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
-            {mobileMenuOpen ? <X className="text-foreground" /> : <Menu className={!scrolled ? 'text-white' : 'text-foreground'} />}
+          {/* Mobile hamburger */}
+          <button className="md:hidden z-50 p-2 rounded-xl transition-colors hover:bg-white/10" data-testid="button-mobile-menu-toggle" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+            {mobileMenuOpen ? <X className="text-foreground" size={22} /> : <Menu className={!scrolled ? 'text-white' : 'text-foreground'} size={22} />}
           </button>
         </div>
       </header>
@@ -118,7 +150,7 @@ export default function Home() {
                 </a>
               ))}
             </nav>
-            <Button onClick={() => window.dispatchEvent(new Event("openQuoteWizard"))} className="mt-8 rounded-none bg-primary text-white w-full py-6 uppercase tracking-widest text-sm">
+            <Button onClick={() => window.dispatchEvent(new Event("openQuoteWizard"))} className="mt-8 rounded-2xl bg-primary text-white w-full py-6 uppercase tracking-widest text-sm">
               Book Consultation
             </Button>
           </motion.div>
@@ -162,10 +194,10 @@ export default function Home() {
             transition={{ duration: 1, delay: 0.4, ease: "easeOut" }}
             className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto"
           >
-            <Button data-testid="button-hero-view-projects" className="rounded-none bg-primary hover:bg-primary/90 text-white px-8 py-6 text-sm uppercase tracking-widest">
+            <Button data-testid="button-hero-view-projects" className="rounded-full bg-primary hover:bg-primary/90 text-white px-10 py-6 text-sm uppercase tracking-widest shadow-lg">
               View Projects
             </Button>
-            <Button data-testid="button-hero-book-consultation" onClick={() => window.dispatchEvent(new Event("openQuoteWizard"))} variant="outline" className="rounded-none border-white/50 text-white hover:bg-white hover:text-black px-8 py-6 text-sm uppercase tracking-widest bg-transparent">
+            <Button data-testid="button-hero-book-consultation" onClick={() => window.dispatchEvent(new Event("openQuoteWizard"))} variant="outline" className="rounded-full border-white/60 text-white hover:bg-white hover:text-foreground px-10 py-6 text-sm uppercase tracking-widest bg-white/10 backdrop-blur-sm">
               Book Consultation
             </Button>
           </motion.div>
@@ -649,7 +681,7 @@ export default function Home() {
               { img: blog3Img, cat: "Home Planning", title: "Space Planning for Small Homes" }
             ].map((blog, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.2 }} className="group cursor-pointer">
-                <div className="aspect-[4/3] overflow-hidden mb-6 bg-muted">
+                <div className="aspect-[4/3] overflow-hidden mb-6 bg-muted rounded-2xl">
                   <img src={blog.img} alt={blog.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                 </div>
                 <p className="text-xs uppercase tracking-wider text-primary font-medium mb-3">{blog.cat}</p>
@@ -668,7 +700,7 @@ export default function Home() {
             <div className="w-12 h-[1px] bg-primary mx-auto" />
           </div>
 
-          <Accordion type="single" collapsible className="w-full bg-white px-6">
+          <Accordion type="single" collapsible className="w-full bg-white px-6 rounded-2xl shadow-sm">
             {[
               { q: "How do I start a project with Art Shade Architects?", a: "The process begins with an initial consultation where we discuss your vision, requirements, and budget. Following this, we visit the site and prepare a preliminary concept design." },
               { q: "Do you provide interior design services?", a: "Yes, we provide comprehensive interior design services, ensuring the interior spaces align perfectly with the architectural vision." },
@@ -723,33 +755,39 @@ export default function Home() {
             </div>
 
             {/* Simulated Map */}
-            <div className="w-full h-64 bg-muted border border-border flex items-center justify-center text-muted-foreground">
-              [Google Maps Embed]
+            <div className="w-full h-64 bg-muted border border-border rounded-2xl flex items-center justify-center text-muted-foreground overflow-hidden">
+              <iframe
+                title="Art Shade Architects Location"
+                src="https://www.google.com/maps?q=Pudupalayam+Cuddalore+Tamil+Nadu&output=embed"
+                className="w-full h-full rounded-2xl"
+                style={{ border: 0 }}
+                loading="lazy"
+              />
             </div>
           </div>
 
-          <div className="bg-white border border-border/50 p-8 md:p-12 shadow-sm">
+          <div className="bg-white border border-border/50 p-8 md:p-12 shadow-sm rounded-3xl">
             <h3 className="text-2xl font-medium mb-8">Book a Consultation</h3>
             <form className="space-y-6" onSubmit={e => e.preventDefault()}>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <label className="text-sm text-muted-foreground">Name</label>
-                  <Input data-testid="input-contact-name" placeholder="John Doe" className="rounded-none border-border/50 focus-visible:ring-primary" />
+                  <Input data-testid="input-contact-name" placeholder="John Doe" className="rounded-xl border-border/50 focus-visible:ring-primary" />
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm text-muted-foreground">Phone</label>
-                  <Input data-testid="input-contact-phone" placeholder="+91" className="rounded-none border-border/50 focus-visible:ring-primary" />
+                  <Input data-testid="input-contact-phone" placeholder="+91" className="rounded-xl border-border/50 focus-visible:ring-primary" />
                 </div>
               </div>
               <div className="space-y-2">
                 <label className="text-sm text-muted-foreground">Email</label>
-                <Input data-testid="input-contact-email" type="email" placeholder="john@example.com" className="rounded-none border-border/50 focus-visible:ring-primary" />
+                <Input data-testid="input-contact-email" type="email" placeholder="john@example.com" className="rounded-xl border-border/50 focus-visible:ring-primary" />
               </div>
               <div className="space-y-2">
                 <label className="text-sm text-muted-foreground">Message</label>
-                <Textarea data-testid="input-contact-message" placeholder="Tell us about your project..." className="rounded-none border-border/50 focus-visible:ring-primary min-h-[120px]" />
+                <Textarea data-testid="input-contact-message" placeholder="Tell us about your project..." className="rounded-xl border-border/50 focus-visible:ring-primary min-h-[120px]" />
               </div>
-              <Button data-testid="button-contact-submit" type="button" className="w-full rounded-none bg-primary hover:bg-primary/90 text-white uppercase tracking-widest py-6">
+              <Button data-testid="button-contact-submit" type="button" className="w-full rounded-full bg-primary hover:bg-primary/90 text-white uppercase tracking-widest py-6">
                 Send Request
               </Button>
             </form>
@@ -766,10 +804,10 @@ export default function Home() {
               <p className="text-white/60 font-light max-w-sm mb-8">
                 Designing spaces that inspire everyday living through thoughtful architecture and timeless interiors.
               </p>
-              <div className="flex gap-4">
-                <a href="#" className="w-10 h-10 border border-white/20 flex items-center justify-center hover:bg-primary hover:border-primary transition-colors">In</a>
-                <a href="#" className="w-10 h-10 border border-white/20 flex items-center justify-center hover:bg-primary hover:border-primary transition-colors">Fb</a>
-                <a href="#" className="w-10 h-10 border border-white/20 flex items-center justify-center hover:bg-primary hover:border-primary transition-colors">Pi</a>
+              <div className="flex gap-3">
+                <a href="#" className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-sm hover:bg-primary hover:border-primary transition-colors">In</a>
+                <a href="#" className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-sm hover:bg-primary hover:border-primary transition-colors">Fb</a>
+                <a href="#" className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-sm hover:bg-primary hover:border-primary transition-colors">Pi</a>
               </div>
             </div>
             
