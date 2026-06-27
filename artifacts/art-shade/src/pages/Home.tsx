@@ -5,7 +5,8 @@ import {
   Menu, X, ChevronRight, ChevronLeft, Building2, Layers, 
   Map, Home as HomeIcon, Warehouse, Trees, Compass, Hammer, 
   Leaf, Sun, Wind, Droplets, Droplet, Star, ArrowRight, Phone, Mail, Check,
-  Lightbulb, Zap, CloudRain, ThermometerSun, ShieldCheck, Award
+  Lightbulb, Zap, CloudRain, ThermometerSun, ShieldCheck, Award, Moon, SunMedium,
+  User, MessageSquare, MapPin, Briefcase, IndianRupee
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -42,12 +43,17 @@ export default function Home() {
   const [activeFilter, setActiveFilter] = useState("All");
   const [sliderPosition, setSliderPosition] = useState(50);
   const [lightboxImg, setLightboxImg] = useState<string | null>(null);
+  const [dark, setDark] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", dark);
+  }, [dark]);
 
   const projectFilters = ["All", "Residential", "Commercial", "Interior", "Villa", "Renovation"];
   
@@ -111,8 +117,18 @@ export default function Home() {
             ))}
           </nav>
 
-          {/* CTA */}
-          <div className="hidden md:block">
+          {/* Dark mode + CTA */}
+          <div className="hidden md:flex items-center gap-3">
+            <button
+              data-testid="button-dark-mode-toggle"
+              onClick={() => setDark(d => !d)}
+              className={`w-9 h-9 rounded-full flex items-center justify-center transition-all duration-300 ${
+                !scrolled ? 'text-white/80 hover:bg-white/15 hover:text-white' : 'text-foreground/60 hover:bg-secondary hover:text-foreground'
+              }`}
+              aria-label="Toggle dark mode"
+            >
+              {dark ? <SunMedium size={18} /> : <Moon size={18} />}
+            </button>
             <Button
               variant="outline"
               data-testid="button-nav-consultation"
@@ -211,7 +227,7 @@ export default function Home() {
           className="absolute bottom-10 left-0 right-0 z-10 hidden md:flex justify-center gap-6"
         >
           {["5.0 ⭐ Rating", "Residential", "Commercial", "Interior Design"].map((tag, i) => (
-            <div key={i} className="bg-white/10 backdrop-blur-md border border-white/20 text-white px-6 py-3 text-sm tracking-wider">
+            <div key={i} className="bg-white/10 backdrop-blur-md border border-white/20 text-white px-6 py-3 text-sm tracking-wider rounded-2xl">
               {tag}
             </div>
           ))}
@@ -228,10 +244,10 @@ export default function Home() {
             transition={{ duration: 1 }}
             className="relative"
           >
-            <div className="aspect-[4/5] overflow-hidden">
+            <div className="aspect-[4/5] overflow-hidden rounded-3xl shadow-2xl">
               <img src={aboutImg} alt="Warm Concrete Interior" className="w-full h-full object-cover hover:scale-105 transition-transform duration-1000" />
             </div>
-            <div className="absolute -bottom-8 -right-8 w-48 h-48 bg-secondary -z-10 hidden md:block" />
+            <div className="absolute -bottom-8 -right-8 w-48 h-48 bg-secondary -z-10 hidden md:block rounded-3xl" />
           </motion.div>
           
           <motion.div
@@ -270,7 +286,7 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.8, delay: i * 0.2 }}
-                className="bg-card border border-border/50 group overflow-hidden"
+                className="bg-card border border-border/50 group overflow-hidden rounded-3xl shadow-sm hover:shadow-lg transition-shadow duration-300"
               >
                 <div className="aspect-square overflow-hidden relative">
                   <img src={pillar.img} alt={pillar.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
@@ -334,7 +350,7 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.05 }}
-                className="p-6 bg-white border border-border/50 hover:border-primary/50 hover:shadow-[0_10px_30px_rgba(179,139,89,0.1)] transition-all duration-300 group cursor-pointer"
+                className="p-6 bg-white border border-border/50 hover:border-primary/50 hover:shadow-[0_10px_30px_rgba(179,139,89,0.1)] transition-all duration-300 group cursor-pointer rounded-2xl"
               >
                 <service.icon className="w-8 h-8 text-muted-foreground group-hover:text-primary transition-colors mb-4 stroke-[1.5]" />
                 <h3 className="text-lg font-medium mb-2">{service.title}</h3>
@@ -380,10 +396,10 @@ export default function Home() {
                   transition={{ duration: 0.5 }}
                   className={`group cursor-pointer ${i === 0 ? 'md:col-span-2' : ''}`}
                 >
-                  <div className={`relative overflow-hidden ${i === 0 ? 'aspect-[16/9] md:aspect-[21/9]' : 'aspect-[4/3]'} bg-muted`}>
+                  <div className={`relative overflow-hidden rounded-2xl ${i === 0 ? 'aspect-[16/9] md:aspect-[21/9]' : 'aspect-[4/3]'} bg-muted`}>
                     <img src={project.img} alt={project.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                     <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
-                      <div className="bg-white/90 backdrop-blur-sm px-6 py-3 flex items-center gap-2 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                      <div className="bg-white/90 backdrop-blur-sm px-6 py-3 rounded-full flex items-center gap-2 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
                         <span className="text-sm uppercase tracking-wider font-medium text-black">View Project</span>
                         <ArrowRight className="w-4 h-4 text-black" />
                       </div>
@@ -427,7 +443,7 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.2 }}
-                  className="relative bg-background border md:border-none border-border/50 p-6 md:p-0 z-10 text-center"
+                  className="relative bg-background border md:border-none border-border/50 p-6 md:p-0 z-10 text-center rounded-2xl md:rounded-none"
                 >
                   <div className="w-12 h-12 rounded-full bg-white border border-primary flex items-center justify-center text-primary font-medium mx-auto mb-6 shadow-[0_0_15px_rgba(179,139,89,0.2)]">
                     {step.step}
@@ -450,7 +466,7 @@ export default function Home() {
           </div>
 
           <div 
-            className="relative w-full max-w-4xl mx-auto aspect-[4/3] md:aspect-[16/9] overflow-hidden cursor-ew-resize rounded-sm touch-none"
+            className="relative w-full max-w-4xl mx-auto aspect-[4/3] md:aspect-[16/9] overflow-hidden cursor-ew-resize rounded-3xl touch-none shadow-2xl"
             onMouseMove={handleSliderMove}
             onTouchMove={handleSliderMove}
           >
@@ -507,7 +523,7 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="bg-secondary/50 p-6 flex flex-col items-center text-center hover:bg-secondary transition-colors"
+                className="bg-secondary/50 p-6 flex flex-col items-center text-center hover:bg-secondary transition-colors rounded-2xl"
               >
                 <item.icon className="w-8 h-8 text-primary mb-4 stroke-[1.5]" />
                 <h4 className="text-sm font-medium mb-2">{item.label}</h4>
@@ -543,7 +559,7 @@ export default function Home() {
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="order-1 md:order-2 aspect-[3/4] overflow-hidden bg-muted"
+            className="order-1 md:order-2 aspect-[3/4] overflow-hidden bg-muted rounded-3xl shadow-xl"
           >
             <img src={architectImg} alt="Ar. Karthik Rajan" className="w-full h-full object-cover" />
           </motion.div>
@@ -570,7 +586,7 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.2 }}
-                className="bg-white border border-border/50 p-8 shadow-sm"
+                className="bg-white border border-border/50 p-8 shadow-sm rounded-3xl"
               >
                 <div className="flex gap-1 mb-6 text-primary">
                   {[...Array(5)].map((_, j) => <Star key={j} className="w-4 h-4 fill-current" />)}
@@ -601,7 +617,7 @@ export default function Home() {
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true }}
-                className="break-inside-avoid relative group overflow-hidden cursor-pointer"
+                className="break-inside-avoid relative group overflow-hidden cursor-pointer rounded-2xl"
                 onClick={() => setLightboxImg(img)}
               >
                 <img src={img} alt={`Gallery ${i}`} className="w-full object-cover hover:scale-105 transition-transform duration-700" />
@@ -722,75 +738,196 @@ export default function Home() {
 
       {/* 18. Contact */}
       <section id="contact" className="py-24 bg-background">
-        <div className="container mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-2 gap-16">
-          <div>
-            <h2 className="text-3xl md:text-4xl font-light mb-4">Let's Discuss Your Project</h2>
-            <div className="w-12 h-[1px] bg-primary mb-10" />
-            <p className="text-muted-foreground font-light mb-10 max-w-md">
-              Whether you are planning a new home, commercial space, or interior renovation, we'd love to hear from you.
-            </p>
-            
-            <div className="space-y-6 mb-12">
-              <div className="flex items-start gap-4">
-                <Map className="w-6 h-6 text-primary shrink-0 mt-1" />
-                <div>
-                  <h4 className="font-medium mb-1">Studio Address</h4>
-                  <p className="text-muted-foreground font-light">Sree Apartments, 6B, Pudupalayam Convent Street, Pudupalayam, Cuddalore, Tamil Nadu 607001</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-4">
-                <Phone className="w-6 h-6 text-primary shrink-0 mt-1" />
-                <div>
-                  <h4 className="font-medium mb-1">Phone</h4>
-                  <p className="text-muted-foreground font-light">+91 99440 20004</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-4">
-                <Mail className="w-6 h-6 text-primary shrink-0 mt-1" />
-                <div>
-                  <h4 className="font-medium mb-1">Email</h4>
-                  <p className="text-muted-foreground font-light">hello@artshade.in</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Simulated Map */}
-            <div className="w-full h-64 bg-muted border border-border rounded-2xl flex items-center justify-center text-muted-foreground overflow-hidden">
-              <iframe
-                title="Art Shade Architects Location"
-                src="https://www.google.com/maps?q=Pudupalayam+Cuddalore+Tamil+Nadu&output=embed"
-                className="w-full h-full rounded-2xl"
-                style={{ border: 0 }}
-                loading="lazy"
-              />
-            </div>
+        <div className="container mx-auto px-6 md:px-12">
+          <div className="text-center mb-16">
+            <p className="text-xs uppercase tracking-widest text-primary font-medium mb-3">Get in Touch</p>
+            <h2 className="text-3xl md:text-5xl font-light mb-4">Let's Build Something Beautiful</h2>
+            <div className="w-12 h-[1px] bg-primary mx-auto" />
           </div>
 
-          <div className="bg-white border border-border/50 p-8 md:p-12 shadow-sm rounded-3xl">
-            <h3 className="text-2xl font-medium mb-8">Book a Consultation</h3>
-            <form className="space-y-6" onSubmit={e => e.preventDefault()}>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="space-y-2">
-                  <label className="text-sm text-muted-foreground">Name</label>
-                  <Input data-testid="input-contact-name" placeholder="John Doe" className="rounded-xl border-border/50 focus-visible:ring-primary" />
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 items-stretch">
+            {/* Left panel — dark premium */}
+            <div
+              className="lg:col-span-2 rounded-3xl p-8 md:p-10 flex flex-col justify-between min-h-[480px]"
+              style={{ background: "linear-gradient(145deg, #2E2C29 0%, #3d3a35 100%)" }}
+            >
+              <div>
+                <div className="w-10 h-10 rounded-2xl flex items-center justify-center mb-8" style={{ background: "rgba(179,139,89,0.2)" }}>
+                  <svg width="20" height="20" viewBox="0 0 34 34" fill="none">
+                    <rect x="2" y="10" width="20" height="22" rx="3" fill="rgba(255,255,255,0.15)" stroke="#B38B59" strokeWidth="1.5"/>
+                    <rect x="12" y="2" width="20" height="22" rx="3" fill="rgba(255,255,255,0.08)" stroke="#B38B59" strokeWidth="1.5"/>
+                    <path d="M17 14 L22 8 L27 14" stroke="#B38B59" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
                 </div>
-                <div className="space-y-2">
-                  <label className="text-sm text-muted-foreground">Phone</label>
-                  <Input data-testid="input-contact-phone" placeholder="+91" className="rounded-xl border-border/50 focus-visible:ring-primary" />
+                <h3 className="text-2xl font-light text-white mb-3">Art Shade Architects</h3>
+                <p className="text-white/50 font-light text-sm leading-relaxed mb-10">
+                  From the first sketch to the final handover — we are with you every step of the way.
+                </p>
+
+                <div className="space-y-6">
+                  {[
+                    { icon: MapPin, label: "Studio", value: "Sree Apartments, 6B, Pudupalayam Convent St, Cuddalore, TN 607001" },
+                    { icon: Phone, label: "Call Us", value: "+91 99440 20004" },
+                    { icon: Mail, label: "Email", value: "hello@artshade.in" },
+                  ].map(({ icon: Icon, label, value }) => (
+                    <div key={label} className="flex items-start gap-4">
+                      <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5" style={{ background: "rgba(179,139,89,0.15)" }}>
+                        <Icon size={15} style={{ color: "#B38B59" }} />
+                      </div>
+                      <div>
+                        <p className="text-[10px] uppercase tracking-widest text-white/40 mb-0.5">{label}</p>
+                        <p className="text-white/80 text-sm font-light leading-snug">{value}</p>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
-              <div className="space-y-2">
-                <label className="text-sm text-muted-foreground">Email</label>
-                <Input data-testid="input-contact-email" type="email" placeholder="john@example.com" className="rounded-xl border-border/50 focus-visible:ring-primary" />
+
+              {/* Map */}
+              <div className="mt-10 rounded-2xl overflow-hidden h-44">
+                <iframe
+                  title="Art Shade Architects Location"
+                  src="https://www.google.com/maps?q=Pudupalayam+Cuddalore+Tamil+Nadu&output=embed"
+                  className="w-full h-full"
+                  style={{ border: 0, filter: "grayscale(0.4) contrast(1.1)" }}
+                  loading="lazy"
+                />
               </div>
-              <div className="space-y-2">
-                <label className="text-sm text-muted-foreground">Message</label>
-                <Textarea data-testid="input-contact-message" placeholder="Tell us about your project..." className="rounded-xl border-border/50 focus-visible:ring-primary min-h-[120px]" />
+            </div>
+
+            {/* Right panel — form */}
+            <div className="lg:col-span-3 bg-white border border-border/40 rounded-3xl p-8 md:p-10 shadow-sm">
+              {/* Quick-select service type */}
+              <div className="mb-8">
+                <p className="text-xs uppercase tracking-widest text-muted-foreground mb-4">I'm interested in</p>
+                <div className="flex flex-wrap gap-2" id="contact-service-selector">
+                  {["Residential", "Commercial", "Interior", "Villa", "Renovation", "3D Design"].map((s) => (
+                    <button
+                      key={s}
+                      type="button"
+                      data-testid={`button-contact-service-${s.toLowerCase()}`}
+                      onClick={e => {
+                        document.querySelectorAll("[data-service-btn]").forEach(el => {
+                          (el as HTMLElement).style.background = "";
+                          (el as HTMLElement).style.color = "";
+                          (el as HTMLElement).style.borderColor = "rgba(210,205,200,0.5)";
+                        });
+                        (e.currentTarget as HTMLElement).style.background = "#B38B59";
+                        (e.currentTarget as HTMLElement).style.color = "#fff";
+                        (e.currentTarget as HTMLElement).style.borderColor = "#B38B59";
+                      }}
+                      data-service-btn="true"
+                      className="px-4 py-2 rounded-full text-xs font-medium border transition-all duration-200"
+                      style={{ borderColor: "rgba(210,205,200,0.5)", color: "#34302D" }}
+                    >
+                      {s}
+                    </button>
+                  ))}
+                </div>
               </div>
-              <Button data-testid="button-contact-submit" type="button" className="w-full rounded-full bg-primary hover:bg-primary/90 text-white uppercase tracking-widest py-6">
-                Send Request
-              </Button>
-            </form>
+
+              <form className="space-y-5" onSubmit={e => e.preventDefault()}>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  <div className="relative">
+                    <User size={15} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
+                    <Input
+                      data-testid="input-contact-name"
+                      placeholder="Your full name"
+                      className="rounded-2xl border-border/50 focus-visible:ring-primary pl-10 py-5 h-auto text-sm bg-secondary/30"
+                    />
+                  </div>
+                  <div className="relative">
+                    <Phone size={15} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
+                    <Input
+                      data-testid="input-contact-phone"
+                      placeholder="+91 XXXXX XXXXX"
+                      className="rounded-2xl border-border/50 focus-visible:ring-primary pl-10 py-5 h-auto text-sm bg-secondary/30"
+                    />
+                  </div>
+                </div>
+
+                <div className="relative">
+                  <Mail size={15} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
+                  <Input
+                    data-testid="input-contact-email"
+                    type="email"
+                    placeholder="your@email.com"
+                    className="rounded-2xl border-border/50 focus-visible:ring-primary pl-10 py-5 h-auto text-sm bg-secondary/30"
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  <div className="relative">
+                    <MapPin size={15} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
+                    <Input
+                      data-testid="input-contact-location"
+                      placeholder="Project location / city"
+                      className="rounded-2xl border-border/50 focus-visible:ring-primary pl-10 py-5 h-auto text-sm bg-secondary/30"
+                    />
+                  </div>
+                  <div className="relative">
+                    <IndianRupee size={15} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
+                    <select
+                      data-testid="select-contact-budget"
+                      className="w-full rounded-2xl border border-border/50 pl-10 pr-4 py-3.5 h-auto text-sm bg-secondary/30 appearance-none focus:outline-none focus:ring-2 focus:ring-primary/40"
+                      style={{ color: "#A9A29A", fontFamily: "'Poppins', sans-serif" }}
+                    >
+                      <option value="">Budget range</option>
+                      <option>Below ₹20 Lakhs</option>
+                      <option>₹20 – ₹50 Lakhs</option>
+                      <option>₹50L – ₹1 Crore</option>
+                      <option>₹1 – ₹2 Crore</option>
+                      <option>Above ₹2 Crore</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="relative">
+                  <MessageSquare size={15} className="absolute left-4 top-5 text-muted-foreground" />
+                  <Textarea
+                    data-testid="input-contact-message"
+                    placeholder="Tell us about your vision — project size, style preferences, timeline..."
+                    className="rounded-2xl border-border/50 focus-visible:ring-primary pl-10 pt-4 min-h-[110px] text-sm bg-secondary/30 resize-none"
+                  />
+                </div>
+
+                <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                  <Button
+                    data-testid="button-contact-submit"
+                    type="button"
+                    className="flex-1 rounded-full bg-primary hover:bg-primary/90 text-white uppercase tracking-widest py-6 text-xs shadow-lg shadow-primary/20"
+                  >
+                    Send Enquiry
+                  </Button>
+                  <a
+                    href="https://wa.me/919944020004?text=Hello%20Art%20Shade%20Architects!%20I%20would%20like%20to%20discuss%20a%20project."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-testid="link-contact-whatsapp"
+                    className="flex items-center justify-center gap-2 px-6 py-3 rounded-full border text-sm font-medium transition-colors hover:bg-[#25D366] hover:text-white hover:border-[#25D366]"
+                    style={{ borderColor: "rgba(210,205,200,0.6)", color: "#34302D" }}
+                  >
+                    <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current flex-shrink-0">
+                      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                    </svg>
+                    WhatsApp
+                  </a>
+                  <a
+                    href="tel:+919944020004"
+                    data-testid="link-contact-call"
+                    className="flex items-center justify-center gap-2 px-6 py-3 rounded-full border text-sm font-medium transition-colors hover:bg-foreground hover:text-background"
+                    style={{ borderColor: "rgba(210,205,200,0.6)", color: "#34302D" }}
+                  >
+                    <Phone size={15} />
+                    Call
+                  </a>
+                </div>
+
+                <p className="text-xs text-center text-muted-foreground font-light pt-1">
+                  We respond within 24 hours. Your details are kept confidential.
+                </p>
+              </form>
+            </div>
           </div>
         </div>
       </section>
