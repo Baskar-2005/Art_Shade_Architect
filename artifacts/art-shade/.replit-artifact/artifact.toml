@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Art Shade Architects"
+version = "1.0.0"
+id = "artifacts/art-shade"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22627
+
+[services.development]
+run = "pnpm --filter @workspace/art-shade run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/art-shade", "run", "build" ]
+publicDir = "artifacts/art-shade/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22627"
+BASE_PATH = "/"

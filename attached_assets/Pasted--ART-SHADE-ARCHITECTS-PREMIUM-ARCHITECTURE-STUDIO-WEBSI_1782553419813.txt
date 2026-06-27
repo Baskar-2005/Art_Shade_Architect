@@ -1,0 +1,787 @@
+# ART SHADE ARCHITECTS — PREMIUM ARCHITECTURE STUDIO WEBSITE
+
+You are an award-winning UI/UX designer and senior full-stack developer.
+
+Your task is to create a **minimal, timeless, elegant, and emotionally engaging** website for **Art Shade Architects**.
+
+This is **NOT** a construction company website.
+
+This is an **Architecture Design Studio** website.
+
+The experience should feel calm, sophisticated, artistic, and premium—similar to internationally recognized architecture firms.
+
+Draw inspiration from:
+
+* Foster + Partners
+* BIG (Bjarke Ingels Group)
+* Studio MK27
+* Olson Kundig
+* Kengo Kuma
+* Snøhetta
+* Zaha Hadid Architects
+* ArchDaily
+* Dezeen
+* Awwwards-winning architecture portfolios
+
+The website should make visitors appreciate architecture as an art form.
+
+---
+
+# IMPORTANT
+
+First install and use **UI UX Pro Max**.
+
+```bash id="artshade001"
+npm install -g ui-ux-pro-max-cli
+
+uipro init --ai codex
+```
+
+Use premium UI UX Pro Max layouts and components throughout the website.
+
+Also install and use:
+
+* Framer Motion
+* GSAP
+* Lenis Smooth Scroll
+* Tailwind CSS
+* SwiperJS
+* React Icons
+* Lucide React
+* React CountUp
+
+---
+
+# Typography
+
+Use **Poppins** throughout.
+
+Weights
+
+300
+
+400
+
+500
+
+600
+
+700
+
+Large elegant headings.
+
+Excellent spacing.
+
+Minimal typography.
+
+---
+
+# Design Philosophy
+
+Minimal
+
+Soft
+
+Timeless
+
+Editorial
+
+Scandinavian
+
+Japanese Minimalism
+
+Luxury
+
+Organic
+
+Architectural
+
+Peaceful
+
+The website should feel like an architecture magazine.
+
+No loud effects.
+
+No flashy animations.
+
+No neon.
+
+No gaming effects.
+
+---
+
+# Color Palette
+
+Background
+
+#FAF9F7
+
+Secondary Background
+
+#F4F1EC
+
+White
+
+#FFFFFF
+
+Warm Sand
+
+#E8DFD4
+
+Stone
+
+#D8CEC2
+
+Concrete Grey
+
+#A9A29A
+
+Olive
+
+#7D8C74
+
+Charcoal
+
+#2E2C29
+
+Accent
+
+#B38B59
+
+Text
+
+#34302D
+
+Glass Cards
+
+rgba(255,255,255,.65)
+
+Border
+
+rgba(210,205,200,.35)
+
+Soft elegant shadows.
+
+Natural gradients.
+
+---
+
+# Motion
+
+Use Framer Motion.
+
+Animations must feel slow and intentional.
+
+Include only:
+
+Fade
+
+Slide
+
+Image reveal
+
+Scale
+
+Parallax
+
+Stagger reveal
+
+Hover elevation
+
+Smooth page transitions
+
+Section reveal
+
+Text fade
+
+Image zoom
+
+Soft micro interactions
+
+Do NOT use excessive animations.
+
+Architecture should remain the focus.
+
+---
+
+# Company Information
+
+Company Name
+
+Art Shade Architects
+
+Industry
+
+Architecture
+
+Interior Design
+
+Planning
+
+Residential Design
+
+Commercial Design
+
+Location
+
+Sree Apartments
+
+6B
+
+Pudupalayam Convent Street
+
+Pudupalayam
+
+Cuddalore
+
+Tamil Nadu 607001
+
+Phone
+
++91 99440 20004
+
+Google Rating
+
+⭐ 5.0
+
+44+ Reviews
+
+---
+
+# Hero Section
+
+Minimal fullscreen hero.
+
+Large architectural image.
+
+Soft parallax.
+
+Headline
+
+"Designing Spaces That Inspire Everyday Living."
+
+Subheadline
+
+Thoughtfully crafted architecture, timeless interiors, and innovative design solutions that balance beauty, functionality, and sustainability.
+
+Buttons
+
+View Projects
+
+Book Consultation
+
+Floating minimalist cards
+
+5.0 Rating
+
+Residential
+
+Commercial
+
+Interior Design
+
+---
+
+# About Studio
+
+Large editorial layout.
+
+Beautiful photography.
+
+Headline
+
+Architecture Rooted in Simplicity.
+
+Content
+
+Art Shade Architects believes every project should tell a story. Through thoughtful planning, elegant detailing, and modern architectural principles, we create spaces that enhance everyday life while reflecting each client's vision.
+
+---
+
+# Studio Philosophy ⭐⭐⭐⭐⭐
+
+Large storytelling section.
+
+Three pillars.
+
+Design
+
+Light
+
+Nature
+
+Explain each philosophy.
+
+Beautiful illustrations.
+
+---
+
+# Statistics
+
+Animated counters.
+
+8+
+
+Years Experience
+
+200+
+
+Projects Designed
+
+44+
+
+Google Reviews
+
+100%
+
+Client Satisfaction
+
+---
+
+# Services
+
+Minimal Bento Grid.
+
+Architectural Design
+
+Interior Design
+
+3D Rendering
+
+Planning
+
+Residential Projects
+
+Commercial Projects
+
+Resort Design
+
+Renovation
+
+Landscape Design
+
+Site Planning
+
+Engineering Coordination
+
+Project Supervision
+
+Building Approval Assistance
+
+Custom Home Design
+
+Each card
+
+Minimal
+
+Glassmorphism
+
+Elegant hover
+
+---
+
+# Featured Projects ⭐⭐⭐⭐⭐
+
+Magazine-style layout.
+
+Residential Homes
+
+Luxury Villas
+
+Commercial Spaces
+
+Interiors
+
+Resorts
+
+Renovations
+
+Each project includes
+
+Large image
+
+Project Story
+
+Area
+
+Location
+
+Completion Year
+
+Gallery
+
+Project Details
+
+---
+
+# Interactive Project Explorer
+
+Allow users to filter projects by
+
+Residential
+
+Commercial
+
+Interior
+
+Villa
+
+Renovation
+
+3D Concepts
+
+Animated transitions.
+
+---
+
+# Design Process
+
+Beautiful horizontal timeline.
+
+Consultation
+
+↓
+
+Site Visit
+
+↓
+
+Concept Design
+
+↓
+
+3D Visualization
+
+↓
+
+Working Drawings
+
+↓
+
+Construction
+
+↓
+
+Final Handover
+
+---
+
+# Before & After Transformations
+
+Interactive comparison slider.
+
+Old House
+
+↓
+
+Modern Transformation
+
+Interior
+
+↓
+
+Luxury Interior
+
+Landscape
+
+↓
+
+Completed Space
+
+---
+
+# 3D Visualization Showcase
+
+Beautiful section.
+
+Display
+
+Sketch
+
+↓
+
+Wireframe
+
+↓
+
+3D Render
+
+↓
+
+Final Construction
+
+Animated transitions.
+
+---
+
+# Materials & Sustainability
+
+Minimal cards.
+
+Natural Lighting
+
+Ventilation
+
+Eco Materials
+
+Energy Efficiency
+
+Rainwater Harvesting
+
+Sustainable Design
+
+Green Spaces
+
+Passive Cooling
+
+---
+
+# Meet The Architect
+
+Elegant profile.
+
+Founder portrait.
+
+Biography.
+
+Vision.
+
+Experience.
+
+Awards.
+
+Design philosophy.
+
+---
+
+# Client Testimonials
+
+Editorial cards.
+
+Inspired by reviews.
+
+"Our dream home came to life beautifully."
+
+"Excellent design quality and attention to detail."
+
+"A wonderful experience from planning to execution."
+
+---
+
+# Project Gallery
+
+Pinterest masonry layout.
+
+Luxury Homes
+
+Interiors
+
+Modern Elevations
+
+Construction
+
+3D Views
+
+Landscape
+
+Minimal hover.
+
+Lightbox.
+
+---
+
+# Awards & Recognition
+
+Professional certifications.
+
+Milestones.
+
+Media mentions.
+
+Professional memberships.
+
+---
+
+# Blog / Journal ⭐⭐⭐⭐⭐
+
+Architecture Tips
+
+Interior Trends
+
+Home Planning
+
+Construction Guide
+
+Material Selection
+
+Space Planning
+
+Natural Lighting
+
+Weekly articles.
+
+---
+
+# FAQ
+
+Accordion.
+
+Questions
+
+How do I start a project?
+
+Do you provide interior design?
+
+Can you supervise construction?
+
+Do you offer 3D visualizations?
+
+Do you help with approvals?
+
+Can you renovate existing homes?
+
+---
+
+# Contact
+
+Minimal split layout.
+
+Glass form.
+
+Fields
+
+Name
+
+Phone
+
+Email
+
+Project Type
+
+Budget
+
+Message
+
+Buttons
+
+Book Consultation
+
+Call
+
+WhatsApp
+
+Google Maps.
+
+---
+
+# Footer
+
+Minimal elegant footer.
+
+Studio
+
+Projects
+
+Services
+
+Journal
+
+Contact
+
+Instagram
+
+Newsletter
+
+Copyright
+
+---
+
+# Premium Features ⭐⭐⭐⭐⭐
+
+Minimal Glassmorphism
+
+Sticky Transparent Navbar
+
+Project Filter System
+
+Large Editorial Images
+
+Horizontal Image Scrolling
+
+Interactive Floor Plans
+
+3D Model Viewer
+
+Project Timeline
+
+Interactive Before/After Slider
+
+Architecture Journal
+
+Pinterest Gallery
+
+Soft Cursor Glow Only
+
+Smooth Scroll
+
+Image Lazy Loading
+
+SEO Optimized
+
+Accessibility
+
+Responsive Design
+
+Reusable Components
+
+Fast Performance
+
+---
+
+# Optional Premium Features
+
+360° Project Walkthrough
+
+Construction Progress Timeline
+
+Interactive Floor Plan Explorer
+
+Sunlight Simulation
+
+Material Library
+
+Mood Board Gallery
+
+Virtual Consultation Booking
+
+Cost Estimation Form
+
+Download Company Profile PDF
+
+Project Enquiry Wizard
+
+---
+
+# Performance Goals
+
+Performance
+
+95+
+
+Accessibility
+
+100
+
+SEO
+
+100
+
+Best Practices
+
+100
+
+---
+
+# Overall Experience
+
+The website should feel like reading a premium architecture coffee-table book. Every section should breathe with generous white space, subtle animations, refined typography, and elegant imagery. Visitors should experience calm, confidence, and inspiration while exploring the studio's work. The focus should remain on architecture itself, allowing the projects and design philosophy to speak louder than visual effects. The final result should be sophisticated enough to be featured on Awwwards and admired by architects, homeowners, and design enthusiasts alike.

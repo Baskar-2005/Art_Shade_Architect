@@ -1,0 +1,127 @@
+uploads = []
+
+[[generated]]
+id = "eDVut_aC2rKHoxIL-e3U2"
+uri = "file://artifacts/art-shade/src/assets/images/hero.png"
+type = "image"
+title = "hero modern villa exterior"
+
+[[generated]]
+id = "CjpFOVBOk1IPgzOCTxktf"
+uri = "file://artifacts/art-shade/src/assets/images/about.png"
+type = "image"
+title = "warm modern concrete interior"
+
+[[generated]]
+id = "loXjl2WmRBp374-2G-EY3"
+uri = "file://artifacts/art-shade/src/assets/images/philosophy-design.png"
+type = "image"
+title = "architectural sketches and blueprints"
+
+[[generated]]
+id = "0iELgVC4bHIEfhKFUV3kF"
+uri = "file://artifacts/art-shade/src/assets/images/philosophy-light.png"
+type = "image"
+title = "dramatic natural light rays"
+
+[[generated]]
+id = "Wj_wJ8lKzE-xGG1VHMhn0"
+uri = "file://artifacts/art-shade/src/assets/images/philosophy-nature.png"
+type = "image"
+title = "modern building lush green landscape"
+
+[[generated]]
+id = "SFUznS1-dzFOSGQwMETM8"
+uri = "file://artifacts/art-shade/src/assets/images/project-1.png"
+type = "image"
+title = "serene villa residential architecture"
+
+[[generated]]
+id = "NUMYGCWX97rLsHDm4KGnx"
+uri = "file://artifacts/art-shade/src/assets/images/project-2.png"
+type = "image"
+title = "commercial olive courtyard architecture"
+
+[[generated]]
+id = "CpzS2JCbVSycqDOyTaa2f"
+uri = "file://artifacts/art-shade/src/assets/images/project-3.png"
+type = "image"
+title = "coastal retreat villa exterior"
+
+[[generated]]
+id = "a87BLDR3OVDVP90_AQmTW"
+uri = "file://artifacts/art-shade/src/assets/images/project-4.png"
+type = "image"
+title = "modern family home interior"
+
+[[generated]]
+id = "XPalSjXiNxeLP1s8yFOQk"
+uri = "file://artifacts/art-shade/src/assets/images/architect.png"
+type = "image"
+title = "professional indian architect portrait"
+
+[[outputs]]
+id = "ndQpNK-roY-oUnk5W3t_e"
+uri = "file://artifacts/art-shade/src/assets/images/before-1.jpg"
+type = "image"
+title = "old plain outdated house exterior"
+
+[[outputs]]
+id = "pcprxdW3_vVIBfOM2FCG2"
+uri = "file://artifacts/art-shade/src/assets/images/after-1.jpg"
+type = "image"
+title = "modern luxury home exterior warm timber concrete"
+
+[[outputs]]
+id = "bHTN8pr-Kv_LjKLKVxVDw"
+uri = "file://artifacts/art-shade/src/assets/images/blog_1.jpg"
+type = "image"
+title = "architecture interior natural light large windows"
+
+[[outputs]]
+id = "TFPBsD7nAZbuikATVZElF"
+uri = "file://artifacts/art-shade/src/assets/images/blog_2.jpg"
+type = "image"
+title = "architecture interior natural light large windows"
+
+[[outputs]]
+id = "lJzbxnfgU5jw9YReGBW3Y"
+uri = "file://artifacts/art-shade/src/assets/images/blog_3.jpg"
+type = "image"
+title = "architecture interior natural light large windows"
+
+[[outputs]]
+id = "9-8koFKXF7WYDjDr8zlUb"
+uri = "file://artifacts/art-shade/src/assets/images/gallery_1.jpg"
+type = "image"
+title = "luxury residential architecture modern interior concrete timber"
+
+[[outputs]]
+id = "MBLFr1cw_iinXbEHb_qRu"
+uri = "file://artifacts/art-shade/src/assets/images/gallery_2.jpg"
+type = "image"
+title = "luxury residential architecture modern interior concrete timber"
+
+[[outputs]]
+id = "UKya4WLtmT5VVO7CbvB_V"
+uri = "file://artifacts/art-shade/src/assets/images/gallery_3.jpg"
+type = "image"
+title = "luxury residential architecture modern interior concrete timber"
+
+[[outputs]]
+id = "8d-TMqdKBbl-ILnygg4zn"
+uri = "file://artifacts/art-shade/src/assets/images/gallery_4.jpg"
+type = "image"
+title = "luxury residential architecture modern interior concrete timber"
+
+[[outputs]]
+id = "LZ0zmvjr8pWQjtpbrAS5v"
+uri = "file://artifacts/art-shade/src/assets/images/gallery_5.jpg"
+type = "image"
+title = "luxury residential architecture modern interior concrete timber"
+
+[[outputs]]
+id = "FsV8whCINSPdB3Ag0q-Sf"
+uri = "file://artifacts/art-shade/src/assets/images/gallery_6.jpg"
+type = "image"
+title = "luxury residential architecture modern interior concrete timber"

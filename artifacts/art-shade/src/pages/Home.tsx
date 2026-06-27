@@ -1,0 +1,816 @@
+import { useEffect, useState, ReactNode, useRef } from "react";
+import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
+import { Link } from "wouter";
+import {
+  Menu, X, ChevronRight, ChevronLeft, Building2, Layers, 
+  Map, Home as HomeIcon, Warehouse, Trees, Compass, Hammer, 
+  Leaf, Sun, Wind, Droplets, Droplet, Star, ArrowRight, Phone, Mail, Check,
+  Lightbulb, Zap, CloudRain, ThermometerSun, ShieldCheck, Award
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+
+import heroImg from "@/assets/images/hero.png";
+import aboutImg from "@/assets/images/about.png";
+import philDesignImg from "@/assets/images/philosophy-design.png";
+import philLightImg from "@/assets/images/philosophy-light.png";
+import philNatureImg from "@/assets/images/philosophy-nature.png";
+import p1Img from "@/assets/images/project-1.png";
+import p2Img from "@/assets/images/project-2.png";
+import p3Img from "@/assets/images/project-3.png";
+import p4Img from "@/assets/images/project-4.png";
+import architectImg from "@/assets/images/architect.png";
+import before1Img from "@/assets/images/before-1.jpg";
+import after1Img from "@/assets/images/after-1.jpg";
+import blog1Img from "@/assets/images/blog_1.jpg";
+import blog2Img from "@/assets/images/blog_2.jpg";
+import blog3Img from "@/assets/images/blog_3.jpg";
+import gallery1Img from "@/assets/images/gallery_1.jpg";
+import gallery2Img from "@/assets/images/gallery_2.jpg";
+import gallery3Img from "@/assets/images/gallery_3.jpg";
+import gallery4Img from "@/assets/images/gallery_4.jpg";
+import gallery5Img from "@/assets/images/gallery_5.jpg";
+import gallery6Img from "@/assets/images/gallery_6.jpg";
+
+const NAV_LINKS = ["Studio", "Projects", "Services", "Process", "Journal", "Contact"];
+
+export default function Home() {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeFilter, setActiveFilter] = useState("All");
+  const [sliderPosition, setSliderPosition] = useState(50);
+  const [lightboxImg, setLightboxImg] = useState<string | null>(null);
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 50);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const projectFilters = ["All", "Residential", "Commercial", "Interior", "Villa", "Renovation"];
+  
+  const projects = [
+    { id: 1, name: "Serene Villa, Cuddalore", type: "Residential", area: "4,200 sqft", year: "2023", img: p1Img },
+    { id: 2, name: "The Olive Courtyard", type: "Commercial", area: "6,800 sqft", year: "2023", img: p2Img },
+    { id: 3, name: "Coastal Retreat", type: "Villa", area: "3,500 sqft", year: "2022", img: p3Img },
+    { id: 4, name: "Modern Family Home", type: "Residential", area: "2,800 sqft", year: "2022", img: p4Img },
+  ];
+
+  const filteredProjects = activeFilter === "All" ? projects : projects.filter(p => p.type === activeFilter || (p.type === "Residential" && activeFilter === "Villa"));
+
+  const cursorStyle = {
+    background: 'radial-gradient(600px circle at center, rgba(179, 139, 89, 0.05), transparent 40%)'
+  };
+
+  const handleSliderMove = (e: React.MouseEvent<HTMLDivElement> | React.TouchEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = 'touches' in e ? e.touches[0].clientX - rect.left : e.clientX - rect.left;
+    const percentage = Math.max(0, Math.min(100, (x / rect.width) * 100));
+    setSliderPosition(percentage);
+  };
+
+  return (
+    <div className="relative min-h-screen bg-background text-foreground font-sans overflow-x-hidden selection:bg-primary/30" style={{ scrollBehavior: 'smooth' }}>
+      <div className="pointer-events-none fixed inset-0 z-0 hidden lg:block" style={cursorStyle} />
+
+      {/* 1. Sticky Transparent Navbar */}
+      <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? 'bg-background/80 backdrop-blur-md py-4 border-b border-border/50' : 'bg-transparent py-6'}`}>
+        <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
+          <Link href="/" className={`text-xl font-medium tracking-wide z-50 ${!scrolled && !mobileMenuOpen ? 'text-white' : 'text-foreground'}`}>
+            Art Shade Architects
+          </Link>
+          
+          <nav className="hidden md:flex items-center gap-8">
+            {NAV_LINKS.map((link) => (
+              <a key={link} href={`#${link.toLowerCase()}`} data-testid={`link-nav-${link.toLowerCase()}`} className={`text-sm tracking-widest uppercase transition-colors hover:text-primary ${!scrolled ? 'text-white/80' : 'text-foreground/80'}`}>
+                {link}
+              </a>
+            ))}
+          </nav>
+
+          <div className="hidden md:block">
+            <Button variant="outline" data-testid="button-nav-consultation" className={`rounded-none border-primary text-primary hover:bg-primary hover:text-white transition-colors uppercase tracking-widest text-xs px-6 py-5 ${!scrolled ? 'border-white/50 text-white hover:border-white hover:bg-white hover:text-background' : ''}`}>
+              Book Consultation
+            </Button>
+          </div>
+
+          <button className="md:hidden z-50" data-testid="button-mobile-menu-toggle" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+            {mobileMenuOpen ? <X className="text-foreground" /> : <Menu className={!scrolled ? 'text-white' : 'text-foreground'} />}
+          </button>
+        </div>
+      </header>
+
+      {/* Mobile Menu */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div 
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            className="fixed inset-0 z-40 bg-background pt-24 px-6 pb-6 flex flex-col"
+          >
+            <nav className="flex flex-col gap-6 text-2xl font-light">
+              {NAV_LINKS.map((link) => (
+                <a key={link} href={`#${link.toLowerCase()}`} onClick={() => setMobileMenuOpen(false)} className="border-b border-border pb-4 hover:text-primary transition-colors">
+                  {link}
+                </a>
+              ))}
+            </nav>
+            <Button className="mt-8 rounded-none bg-primary text-white w-full py-6 uppercase tracking-widest text-sm">
+              Book Consultation
+            </Button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* 2. Hero Section */}
+      <section className="relative h-screen min-h-[600px] w-full flex items-center justify-center overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <div className="absolute inset-0 bg-black/40 z-10" />
+          <motion.img 
+            initial={{ scale: 1.1 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 10, ease: "easeOut" }}
+            src={heroImg} alt="Modern Villa Exterior" className="w-full h-full object-cover" 
+          />
+        </div>
+        
+        <div className="relative z-10 container mx-auto px-6 md:px-12 flex flex-col items-center text-center mt-20">
+          <motion.h1 
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, ease: "easeOut" }}
+            className="text-4xl md:text-6xl lg:text-7xl font-light text-white max-w-4xl leading-tight tracking-wide mb-6"
+          >
+            Designing Spaces That Inspire Everyday Living.
+          </motion.h1>
+          
+          <motion.p 
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.2, ease: "easeOut" }}
+            className="text-white/70 text-lg md:text-xl font-light max-w-2xl mb-10 leading-relaxed"
+          >
+            Thoughtfully crafted architecture, timeless interiors, and innovative design solutions that balance beauty, functionality, and sustainability.
+          </motion.p>
+          
+          <motion.div 
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.4, ease: "easeOut" }}
+            className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto"
+          >
+            <Button data-testid="button-hero-view-projects" className="rounded-none bg-primary hover:bg-primary/90 text-white px-8 py-6 text-sm uppercase tracking-widest">
+              View Projects
+            </Button>
+            <Button data-testid="button-hero-book-consultation" variant="outline" className="rounded-none border-white/50 text-white hover:bg-white hover:text-black px-8 py-6 text-sm uppercase tracking-widest bg-transparent">
+              Book Consultation
+            </Button>
+          </motion.div>
+        </div>
+
+        {/* Floating Glass Cards */}
+        <motion.div 
+          initial={{ opacity: 0, y: 50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.8 }}
+          className="absolute bottom-10 left-0 right-0 z-10 hidden md:flex justify-center gap-6"
+        >
+          {["5.0 ⭐ Rating", "Residential", "Commercial", "Interior Design"].map((tag, i) => (
+            <div key={i} className="bg-white/10 backdrop-blur-md border border-white/20 text-white px-6 py-3 text-sm tracking-wider">
+              {tag}
+            </div>
+          ))}
+        </motion.div>
+      </section>
+
+      {/* 3. About Studio */}
+      <section id="studio" className="py-24 md:py-32 bg-background">
+        <div className="container mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <motion.div 
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 1 }}
+            className="relative"
+          >
+            <div className="aspect-[4/5] overflow-hidden">
+              <img src={aboutImg} alt="Warm Concrete Interior" className="w-full h-full object-cover hover:scale-105 transition-transform duration-1000" />
+            </div>
+            <div className="absolute -bottom-8 -right-8 w-48 h-48 bg-secondary -z-10 hidden md:block" />
+          </motion.div>
+          
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 1, delay: 0.2 }}
+          >
+            <div className="w-12 h-[1px] bg-primary mb-8" />
+            <h2 className="text-3xl md:text-5xl font-light text-foreground mb-8 leading-tight">Architecture Rooted in Simplicity.</h2>
+            <p className="text-muted-foreground text-lg mb-8 leading-relaxed font-light">
+              Art Shade Architects believes every project should tell a story. Through thoughtful planning, elegant detailing, and modern architectural principles, we create spaces that enhance everyday life while reflecting each client's vision.
+            </p>
+            <p className="text-sm tracking-widest uppercase text-primary font-medium">Est. 2016</p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* 4. Studio Philosophy */}
+      <section className="py-24 bg-secondary">
+        <div className="container mx-auto px-6 md:px-12">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-light mb-4">Our Philosophy</h2>
+            <div className="w-12 h-[1px] bg-primary mx-auto" />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[
+              { title: "Design", desc: "Every line is intentional. Form follows function, then transcends it.", img: philDesignImg },
+              { title: "Light", desc: "We choreograph natural light as a primary material, not an afterthought.", img: philLightImg },
+              { title: "Nature", desc: "We design in harmony with the landscape, not against it.", img: philNatureImg }
+            ].map((pillar, i) => (
+              <motion.div 
+                key={i}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8, delay: i * 0.2 }}
+                className="bg-card border border-border/50 group overflow-hidden"
+              >
+                <div className="aspect-square overflow-hidden relative">
+                  <img src={pillar.img} alt={pillar.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                </div>
+                <div className="p-8">
+                  <h3 className="text-xl font-medium mb-4">{pillar.title}</h3>
+                  <p className="text-muted-foreground font-light leading-relaxed">{pillar.desc}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Statistics */}
+      <section className="py-20 bg-[#2E2C29] text-white">
+        <div className="container mx-auto px-6 md:px-12 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+          {[
+            { num: "8+", label: "Years Experience" },
+            { num: "200+", label: "Projects Designed" },
+            { num: "44+", label: "Google Reviews" },
+            { num: "100%", label: "Client Satisfaction" }
+          ].map((stat, i) => (
+            <motion.div 
+              key={i}
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              className="flex flex-col items-center"
+            >
+              <span className="text-4xl md:text-5xl font-light text-primary mb-2">{stat.num}</span>
+              <span className="text-sm tracking-wider uppercase text-white/70">{stat.label}</span>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* 6. Services */}
+      <section id="services" className="py-24 bg-background">
+        <div className="container mx-auto px-6 md:px-12">
+          <h2 className="text-3xl md:text-4xl font-light mb-16 text-center">What We Do</h2>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {[
+              { icon: Building2, title: "Architectural Design", desc: "Complete architectural solutions." },
+              { icon: HomeIcon, title: "Interior Design", desc: "Bespoke interior experiences." },
+              { icon: Layers, title: "3D Rendering", desc: "Photorealistic visualizations." },
+              { icon: Map, title: "Planning", desc: "Comprehensive master planning." },
+              { icon: HomeIcon, title: "Residential", desc: "Custom homes and villas." },
+              { icon: Building2, title: "Commercial", desc: "Retail and office spaces." },
+              { icon: Trees, title: "Resort Design", desc: "Hospitality architecture." },
+              { icon: Hammer, title: "Renovation", desc: "Modernizing existing structures." },
+              { icon: Leaf, title: "Landscape", desc: "Integration with nature." },
+              { icon: Compass, title: "Site Planning", desc: "Optimizing land use." },
+              { icon: Warehouse, title: "Engineering", desc: "Structural coordination." },
+              { icon: ShieldCheck, title: "Supervision", desc: "Quality control on site." }
+            ].map((service, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.05 }}
+                className="p-6 bg-white border border-border/50 hover:border-primary/50 hover:shadow-[0_10px_30px_rgba(179,139,89,0.1)] transition-all duration-300 group cursor-pointer"
+              >
+                <service.icon className="w-8 h-8 text-muted-foreground group-hover:text-primary transition-colors mb-4 stroke-[1.5]" />
+                <h3 className="text-lg font-medium mb-2">{service.title}</h3>
+                <p className="text-sm text-muted-foreground font-light">{service.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7 & 8. Featured Projects */}
+      <section id="projects" className="py-24 bg-secondary">
+        <div className="container mx-auto px-6 md:px-12">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+            <div>
+              <h2 className="text-3xl md:text-4xl font-light mb-4">Selected Work</h2>
+              <div className="w-12 h-[1px] bg-primary" />
+            </div>
+            
+            <div className="flex flex-wrap gap-4">
+              {projectFilters.map(filter => (
+                <button 
+                  key={filter}
+                  onClick={() => setActiveFilter(filter)}
+                  data-testid={`filter-tab-${filter.toLowerCase()}`}
+                  className={`text-sm tracking-wider uppercase pb-1 border-b transition-colors ${activeFilter === filter ? 'border-primary text-primary' : 'border-transparent text-muted-foreground hover:text-foreground'}`}
+                >
+                  {filter}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <AnimatePresence mode="popLayout">
+              {filteredProjects.map((project, i) => (
+                <motion.div
+                  key={project.id}
+                  layout
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  transition={{ duration: 0.5 }}
+                  className={`group cursor-pointer ${i === 0 ? 'md:col-span-2' : ''}`}
+                >
+                  <div className={`relative overflow-hidden ${i === 0 ? 'aspect-[16/9] md:aspect-[21/9]' : 'aspect-[4/3]'} bg-muted`}>
+                    <img src={project.img} alt={project.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                    <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
+                      <div className="bg-white/90 backdrop-blur-sm px-6 py-3 flex items-center gap-2 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                        <span className="text-sm uppercase tracking-wider font-medium text-black">View Project</span>
+                        <ArrowRight className="w-4 h-4 text-black" />
+                      </div>
+                    </div>
+                  </div>
+                  <div className="mt-6 flex justify-between items-start">
+                    <div>
+                      <h3 className="text-xl font-medium mb-1">{project.name}</h3>
+                      <p className="text-muted-foreground text-sm">{project.type} &bull; {project.area}</p>
+                    </div>
+                    <span className="text-sm text-primary font-medium">{project.year}</span>
+                  </div>
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* 9. Design Process */}
+      <section id="process" className="py-24 bg-background">
+        <div className="container mx-auto px-6 md:px-12">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-light mb-4">Our Process</h2>
+            <div className="w-12 h-[1px] bg-primary mx-auto mb-6" />
+            <p className="text-muted-foreground font-light max-w-2xl mx-auto">A structured approach to ensure transparency and excellence at every stage.</p>
+          </div>
+
+          <div className="relative">
+            <div className="absolute top-1/2 left-0 right-0 h-[1px] bg-border/50 -translate-y-1/2 hidden md:block" />
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+              {[
+                { step: "01", title: "Consultation", desc: "Understanding your vision and site context." },
+                { step: "02", title: "Concept Design", desc: "Translating ideas into spatial arrangements." },
+                { step: "03", title: "Detailing", desc: "Material selection and technical drawings." },
+                { step: "04", title: "Execution", desc: "On-site supervision and final handover." }
+              ].map((step, i) => (
+                <motion.div 
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.2 }}
+                  className="relative bg-background border md:border-none border-border/50 p-6 md:p-0 z-10 text-center"
+                >
+                  <div className="w-12 h-12 rounded-full bg-white border border-primary flex items-center justify-center text-primary font-medium mx-auto mb-6 shadow-[0_0_15px_rgba(179,139,89,0.2)]">
+                    {step.step}
+                  </div>
+                  <h3 className="text-lg font-medium mb-2">{step.title}</h3>
+                  <p className="text-sm text-muted-foreground font-light px-4">{step.desc}</p>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 10. Before & After Slider */}
+      <section className="py-24 bg-[#2E2C29]">
+        <div className="container mx-auto px-6 md:px-12">
+          <div className="text-center mb-16 text-white">
+            <h2 className="text-3xl md:text-4xl font-light mb-4">Transformations</h2>
+            <div className="w-12 h-[1px] bg-primary mx-auto mb-6" />
+          </div>
+
+          <div 
+            className="relative w-full max-w-4xl mx-auto aspect-[4/3] md:aspect-[16/9] overflow-hidden cursor-ew-resize rounded-sm touch-none"
+            onMouseMove={handleSliderMove}
+            onTouchMove={handleSliderMove}
+          >
+            {/* After Image (Background) */}
+            <div className="absolute inset-0">
+              <img src={after1Img} alt="Modern Exterior" className="w-full h-full object-cover select-none pointer-events-none" />
+              <div className="absolute top-4 right-4 bg-black/50 backdrop-blur-sm text-white px-3 py-1 text-xs uppercase tracking-wider">After</div>
+            </div>
+            
+            {/* Before Image (Clipped) */}
+            <div 
+              className="absolute inset-0"
+              style={{ clipPath: `inset(0 ${100 - sliderPosition}% 0 0)` }}
+            >
+              <img src={before1Img} alt="Old Exterior" className="w-full h-full object-cover select-none pointer-events-none" />
+              <div className="absolute top-4 left-4 bg-black/50 backdrop-blur-sm text-white px-3 py-1 text-xs uppercase tracking-wider">Before</div>
+            </div>
+
+            {/* Slider Handle */}
+            <div 
+              className="absolute top-0 bottom-0 w-1 bg-white cursor-ew-resize"
+              style={{ left: `${sliderPosition}%`, transform: 'translateX(-50%)' }}
+            >
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-lg">
+                <div className="w-1 h-4 border-l border-r border-black/30" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 11. Materials & Sustainability */}
+      <section className="py-24 bg-background">
+        <div className="container mx-auto px-6 md:px-12">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-light mb-4">Sustainable by Design</h2>
+            <div className="w-12 h-[1px] bg-primary mx-auto" />
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            {[
+              { icon: Sun, label: "Natural Lighting", desc: "Optimizing sun paths" },
+              { icon: Wind, label: "Ventilation", desc: "Passive cooling systems" },
+              { icon: Leaf, label: "Eco Materials", desc: "Locally sourced resources" },
+              { icon: Zap, label: "Energy Efficiency", desc: "Low carbon footprint" },
+              { icon: Droplets, label: "Rainwater Harvesting", desc: "Water conservation" },
+              { icon: Lightbulb, label: "Sustainable Design", desc: "Future-proof spaces" },
+              { icon: Trees, label: "Green Spaces", desc: "Biophilic integration" },
+              { icon: ThermometerSun, label: "Passive Cooling", desc: "Thermal comfort" }
+            ].map((item, i) => (
+              <motion.div 
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="bg-secondary/50 p-6 flex flex-col items-center text-center hover:bg-secondary transition-colors"
+              >
+                <item.icon className="w-8 h-8 text-primary mb-4 stroke-[1.5]" />
+                <h4 className="text-sm font-medium mb-2">{item.label}</h4>
+                <p className="text-xs text-muted-foreground font-light">{item.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 12. Meet The Architect */}
+      <section className="py-24 bg-secondary">
+        <div className="container mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="order-2 md:order-1"
+          >
+            <h2 className="text-3xl md:text-5xl font-light mb-2">Ar. Karthik Rajan</h2>
+            <p className="text-primary tracking-widest uppercase text-sm mb-6">Founder & Principal Architect</p>
+            <p className="text-muted-foreground font-light leading-relaxed mb-6">
+              With over 8 years of experience in high-end residential and commercial architecture, Karthik believes that spaces shape human experiences. His approach focuses on creating calm, tactile environments using natural light and raw materials.
+            </p>
+            <div className="flex gap-4">
+              <div className="flex items-center gap-2 text-sm text-foreground">
+                <Award className="w-4 h-4 text-primary" />
+                <span>B.Arch, COA Registered</span>
+              </div>
+            </div>
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="order-1 md:order-2 aspect-[3/4] overflow-hidden bg-muted"
+          >
+            <img src={architectImg} alt="Ar. Karthik Rajan" className="w-full h-full object-cover" />
+          </motion.div>
+        </div>
+      </section>
+
+      {/* 13. Client Testimonials */}
+      <section className="py-24 bg-background">
+        <div className="container mx-auto px-6 md:px-12">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-light mb-4">Client Stories</h2>
+            <div className="w-12 h-[1px] bg-primary mx-auto" />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[
+              { text: "Our dream home came to life beautifully. Every detail was thoughtfully considered.", name: "R. Krishnamurthy", loc: "Cuddalore" },
+              { text: "Excellent design quality and attention to detail. Highly recommend.", name: "S. Meenakshi", loc: "Pondicherry" },
+              { text: "A wonderful experience from planning to execution. Professional and creative.", name: "M. Prakash", loc: "Chennai" }
+            ].map((review, i) => (
+              <motion.div 
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.2 }}
+                className="bg-white border border-border/50 p-8 shadow-sm"
+              >
+                <div className="flex gap-1 mb-6 text-primary">
+                  {[...Array(5)].map((_, j) => <Star key={j} className="w-4 h-4 fill-current" />)}
+                </div>
+                <p className="text-muted-foreground font-light italic mb-8">"{review.text}"</p>
+                <div>
+                  <p className="font-medium text-sm">{review.name}</p>
+                  <p className="text-xs text-muted-foreground uppercase tracking-wider">{review.loc}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 14. Project Gallery - Masonry */}
+      <section className="py-24 bg-secondary">
+        <div className="container mx-auto px-6 md:px-12">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-light mb-4">Gallery</h2>
+            <div className="w-12 h-[1px] bg-primary mx-auto" />
+          </div>
+
+          <div className="columns-1 md:columns-2 lg:columns-3 gap-4 space-y-4">
+            {[gallery1Img, gallery2Img, gallery3Img, gallery4Img, gallery5Img, gallery6Img].map((img, i) => (
+              <motion.div 
+                key={i}
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true }}
+                className="break-inside-avoid relative group overflow-hidden cursor-pointer"
+                onClick={() => setLightboxImg(img)}
+              >
+                <img src={img} alt={`Gallery ${i}`} className="w-full object-cover hover:scale-105 transition-transform duration-700" />
+                <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Lightbox */}
+      <AnimatePresence>
+        {lightboxImg && (
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[60] bg-black/95 flex items-center justify-center p-4 cursor-zoom-out"
+            onClick={() => setLightboxImg(null)}
+            data-testid="lightbox-overlay"
+          >
+            <button className="absolute top-6 right-6 text-white hover:text-primary transition-colors" data-testid="button-close-lightbox">
+              <X className="w-8 h-8" />
+            </button>
+            <img src={lightboxImg} alt="Lightbox" className="max-w-full max-h-[90vh] object-contain cursor-default" onClick={e => e.stopPropagation()} />
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* 15. Awards & Recognition */}
+      <section className="py-20 bg-background border-t border-border/50">
+        <div className="container mx-auto px-6 md:px-12">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-8 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+            <div className="text-center md:text-left mb-6 md:mb-0 shrink-0">
+              <h3 className="text-xl font-medium tracking-wide">Recognized Excellence</h3>
+              <p className="text-sm font-light uppercase tracking-widest mt-1 text-muted-foreground">Awards & Media</p>
+            </div>
+            <div className="flex flex-wrap justify-center gap-8 md:gap-16">
+              <div className="flex flex-col items-center">
+                <span className="text-2xl font-serif font-bold tracking-tight">AD</span>
+                <span className="text-[10px] uppercase tracking-widest mt-1">Top 50</span>
+              </div>
+              <div className="flex flex-col items-center">
+                <span className="text-2xl font-serif italic tracking-tight">Vogue</span>
+                <span className="text-[10px] uppercase tracking-widest mt-1">Featured</span>
+              </div>
+              <div className="flex flex-col items-center">
+                <span className="text-2xl font-sans font-light tracking-tight border border-current px-2 py-0.5">COA</span>
+                <span className="text-[10px] uppercase tracking-widest mt-1">Registered</span>
+              </div>
+              <div className="flex flex-col items-center">
+                <span className="text-2xl font-serif tracking-tight">Awwwards</span>
+                <span className="text-[10px] uppercase tracking-widest mt-1">Nominee</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 16. Blog / Journal */}
+      <section id="journal" className="py-24 bg-background">
+        <div className="container mx-auto px-6 md:px-12">
+          <div className="flex justify-between items-end mb-16">
+            <div>
+              <h2 className="text-3xl md:text-4xl font-light mb-4">Architecture Journal</h2>
+              <div className="w-12 h-[1px] bg-primary" />
+            </div>
+            <Button variant="link" className="hidden md:flex uppercase tracking-widest text-xs text-primary hover:text-foreground">
+              View All Articles <ArrowRight className="ml-2 w-4 h-4" />
+            </Button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[
+              { img: blog1Img, cat: "Architecture Tips", title: "Natural Light in Modern Homes" },
+              { img: blog2Img, cat: "Interior Trends", title: "Top Interior Trends 2024" },
+              { img: blog3Img, cat: "Home Planning", title: "Space Planning for Small Homes" }
+            ].map((blog, i) => (
+              <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.2 }} className="group cursor-pointer">
+                <div className="aspect-[4/3] overflow-hidden mb-6 bg-muted">
+                  <img src={blog.img} alt={blog.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                </div>
+                <p className="text-xs uppercase tracking-wider text-primary font-medium mb-3">{blog.cat}</p>
+                <h3 className="text-xl font-medium mb-3 group-hover:text-primary transition-colors">{blog.title}</h3>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 17. FAQ */}
+      <section className="py-24 bg-secondary">
+        <div className="container mx-auto px-6 md:px-12 max-w-3xl">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-light mb-4">Frequently Asked Questions</h2>
+            <div className="w-12 h-[1px] bg-primary mx-auto" />
+          </div>
+
+          <Accordion type="single" collapsible className="w-full bg-white px-6">
+            {[
+              { q: "How do I start a project with Art Shade Architects?", a: "The process begins with an initial consultation where we discuss your vision, requirements, and budget. Following this, we visit the site and prepare a preliminary concept design." },
+              { q: "Do you provide interior design services?", a: "Yes, we provide comprehensive interior design services, ensuring the interior spaces align perfectly with the architectural vision." },
+              { q: "Can you supervise the construction?", a: "Absolutely. We offer project supervision services to ensure the execution matches our design intent and quality standards." },
+              { q: "Do you offer 3D visualizations?", a: "Yes, we create photorealistic 3D renderings to help you visualize the spaces before construction begins." },
+              { q: "Do you help with building approvals?", a: "We provide all necessary architectural drawings required for local authority approvals and assist in the coordination process." },
+              { q: "Can you renovate existing homes?", a: "Yes, we handle select renovation projects, breathing new life into older structures while respecting their original character." }
+            ].map((faq, i) => (
+              <AccordionItem key={i} value={`item-${i}`} className="border-b border-border/50">
+                <AccordionTrigger className="text-left font-medium hover:text-primary transition-colors py-4">{faq.q}</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground font-light leading-relaxed pb-4">
+                  {faq.a}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
+      </section>
+
+      {/* 18. Contact */}
+      <section id="contact" className="py-24 bg-background">
+        <div className="container mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-2 gap-16">
+          <div>
+            <h2 className="text-3xl md:text-4xl font-light mb-4">Let's Discuss Your Project</h2>
+            <div className="w-12 h-[1px] bg-primary mb-10" />
+            <p className="text-muted-foreground font-light mb-10 max-w-md">
+              Whether you are planning a new home, commercial space, or interior renovation, we'd love to hear from you.
+            </p>
+            
+            <div className="space-y-6 mb-12">
+              <div className="flex items-start gap-4">
+                <Map className="w-6 h-6 text-primary shrink-0 mt-1" />
+                <div>
+                  <h4 className="font-medium mb-1">Studio Address</h4>
+                  <p className="text-muted-foreground font-light">Sree Apartments, 6B, Pudupalayam Convent Street, Pudupalayam, Cuddalore, Tamil Nadu 607001</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-4">
+                <Phone className="w-6 h-6 text-primary shrink-0 mt-1" />
+                <div>
+                  <h4 className="font-medium mb-1">Phone</h4>
+                  <p className="text-muted-foreground font-light">+91 99440 20004</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-4">
+                <Mail className="w-6 h-6 text-primary shrink-0 mt-1" />
+                <div>
+                  <h4 className="font-medium mb-1">Email</h4>
+                  <p className="text-muted-foreground font-light">hello@artshade.in</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Simulated Map */}
+            <div className="w-full h-64 bg-muted border border-border flex items-center justify-center text-muted-foreground">
+              [Google Maps Embed]
+            </div>
+          </div>
+
+          <div className="bg-white border border-border/50 p-8 md:p-12 shadow-sm">
+            <h3 className="text-2xl font-medium mb-8">Book a Consultation</h3>
+            <form className="space-y-6" onSubmit={e => e.preventDefault()}>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-2">
+                  <label className="text-sm text-muted-foreground">Name</label>
+                  <Input data-testid="input-contact-name" placeholder="John Doe" className="rounded-none border-border/50 focus-visible:ring-primary" />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-sm text-muted-foreground">Phone</label>
+                  <Input data-testid="input-contact-phone" placeholder="+91" className="rounded-none border-border/50 focus-visible:ring-primary" />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <label className="text-sm text-muted-foreground">Email</label>
+                <Input data-testid="input-contact-email" type="email" placeholder="john@example.com" className="rounded-none border-border/50 focus-visible:ring-primary" />
+              </div>
+              <div className="space-y-2">
+                <label className="text-sm text-muted-foreground">Message</label>
+                <Textarea data-testid="input-contact-message" placeholder="Tell us about your project..." className="rounded-none border-border/50 focus-visible:ring-primary min-h-[120px]" />
+              </div>
+              <Button data-testid="button-contact-submit" type="button" className="w-full rounded-none bg-primary hover:bg-primary/90 text-white uppercase tracking-widest py-6">
+                Send Request
+              </Button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      {/* 19. Footer */}
+      <footer className="bg-[#2E2C29] text-white pt-20 pb-10">
+        <div className="container mx-auto px-6 md:px-12">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+            <div className="md:col-span-2">
+              <h3 className="text-2xl font-light mb-6">Art Shade Architects</h3>
+              <p className="text-white/60 font-light max-w-sm mb-8">
+                Designing spaces that inspire everyday living through thoughtful architecture and timeless interiors.
+              </p>
+              <div className="flex gap-4">
+                <a href="#" className="w-10 h-10 border border-white/20 flex items-center justify-center hover:bg-primary hover:border-primary transition-colors">In</a>
+                <a href="#" className="w-10 h-10 border border-white/20 flex items-center justify-center hover:bg-primary hover:border-primary transition-colors">Fb</a>
+                <a href="#" className="w-10 h-10 border border-white/20 flex items-center justify-center hover:bg-primary hover:border-primary transition-colors">Pi</a>
+              </div>
+            </div>
+            
+            <div>
+              <h4 className="text-lg font-medium mb-6">Studio</h4>
+              <ul className="space-y-4 text-white/60 font-light">
+                <li><a href="#projects" className="hover:text-primary transition-colors">Selected Work</a></li>
+                <li><a href="#services" className="hover:text-primary transition-colors">Expertise</a></li>
+                <li><a href="#studio" className="hover:text-primary transition-colors">About Us</a></li>
+                <li><a href="#journal" className="hover:text-primary transition-colors">Journal</a></li>
+              </ul>
+            </div>
+            
+            <div>
+              <h4 className="text-lg font-medium mb-6">Contact</h4>
+              <ul className="space-y-4 text-white/60 font-light">
+                <li className="flex items-start gap-3">
+                  <Map className="w-5 h-5 mt-1 shrink-0 text-primary" />
+                  <span>Sree Apartments, 6B, Pudupalayam Convent St, Cuddalore, TN 607001</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <Phone className="w-5 h-5 shrink-0 text-primary" />
+                  <span>+91 99440 20004</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <Mail className="w-5 h-5 shrink-0 text-primary" />
+                  <span>hello@artshade.in</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+          
+          <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-white/40 font-light">
+            <p>&copy; 2024 Art Shade Architects. All rights reserved.</p>
+            <div className="flex gap-6">
+              <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
+              <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
